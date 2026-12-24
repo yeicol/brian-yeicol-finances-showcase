@@ -116,6 +116,16 @@ pipeline that runs all of them on every merge request.
 and plan before any code is written, and review and merge every change. The specs and tests are what keep that way of
 working under control.
 
+Three real examples, copied from the private repository:
+
+| Example | What it shows |
+|---|---|
+| [Purchases with cashback](specs/006-purchases-with-cashback) | A spec with its plan and tasks: exact money, records saved together or not at all, and a plan that had to change |
+| [Home screen charts](specs/020-home-charts) | A spec with its plan and tasks: four decisions with their alternatives, and charts that work without color or hover |
+| [An excerpt of `CLAUDE.md`](docs/claude-md-excerpt.md) | The rules I give the AI: when it stops for my approval, and what "done" means |
+
+For a feature with its code and tests as well, see [`samples/spec-to-code`](samples/spec-to-code).
+
 ## Code samples
 
 | Sample | What it shows |
