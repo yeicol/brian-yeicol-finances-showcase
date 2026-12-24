@@ -35,7 +35,7 @@ third party.
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Phone["Phone (installed PWA)"]
     UI["React screens"] --> Local["Local copy<br/>IndexedDB + waiting saves"]
     Local --- RulesA["Domain rules"]
