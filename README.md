@@ -17,6 +17,16 @@ currencies. It runs on my phone, works fully offline, and syncs with my own PC, 
 |---|---|---|
 | <img src="images/spending-days.png" width="250" alt="Calendar with each day shaded by how much was spent"> | <img src="images/budgets.png" width="250" alt="Budgets with the amount used, carried over and projected"> | <img src="images/products.png" width="250" alt="List of accounts, cards and investments with their balances"> |
 
+## See it work offline
+
+An expense is saved with no connection. Later the PC stores it, but its answer is lost on the way, so the phone sends the
+same expense again. The PC still keeps one, not two.
+
+<img src="images/offline-demo.png" width="560" alt="30-second animation. An expense is added while the phone is offline and waits on the phone, even after a reload. The PC then stores it but its answer is lost, so the phone sends it again. The PC ends with one expense, not two.">
+
+This is the real app running on made-up data, and I made the connection fail on purpose. The line "The expense on the
+PC" is read from the PC itself at every step. [How it works](#engineering-decisions)
+
 ## The problem
 
 Colombian personal finance has rules that general budgeting apps do not cover: accounts in pesos and dollars, the
