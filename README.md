@@ -1,5 +1,7 @@
 # Personal Finances: an offline-first finance tracker
 
+[![Tests](https://github.com/yeicol/brian-yeicol-finances-showcase/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/yeicol/brian-yeicol-finances-showcase/actions/workflows/tests.yml)
+
 A full-stack TypeScript app I designed and use every day to follow my income, expenses, accounts and investments in two
 currencies. It runs on my phone, works fully offline, and syncs with my own PC, so my financial data stays on my devices.
 
@@ -113,8 +115,14 @@ working under control.
 | [`samples/encrypted-backup`](samples/encrypted-backup) | A sealed backup file: scrypt and AES-256-GCM with Node's own crypto, and tests that tamper with it |
 | [`samples/spec-to-code`](samples/spec-to-code) | One small feature from start to end: its spec, plan, tasks, code and tests |
 
-The offline sync sample was written for this page, to show the idea on its own; the others are copied from the app. They
-are here to be read, not installed as a package.
+The offline sync sample was written for this page, to show the idea on its own; the others are copied from the app. A
+pipeline checks the types and runs the tests of all of them on every pull request. To run them yourself, with Node.js 26:
+
+```sh
+npm ci --ignore-scripts
+npm run typecheck
+npm test
+```
 
 ## Author
 
