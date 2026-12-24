@@ -65,6 +65,7 @@ duplicate anything?** Four decisions answer it.
 The connection can drop after the PC stores an expense but before the phone hears back. The phone sends it again, and the
 same lunch could be paid for twice. So each save carries its own id, time and record ids, and the PC recognizes one it
 already has. *The cost:* no business rule may read the clock or create an id; both are always handed in.
+See it in small in [`samples/offline-sync`](samples/offline-sync).
 
 **2. Both devices run the same rules.**
 The phone must work out a tax or a balance while offline, and the PC must check it later. Written twice, the two versions
@@ -107,11 +108,13 @@ working under control.
 
 | Sample | What it shows |
 |---|---|
+| [`samples/offline-sync`](samples/offline-sync) | Expenses recorded offline that arrive exactly once, tested with a connection that drops at random |
 | [`samples/money`](samples/money) | Exact currency conversion, rounding, and sharing an amount out so the parts always add up |
 | [`samples/encrypted-backup`](samples/encrypted-backup) | A sealed backup file: scrypt and AES-256-GCM with Node's own crypto, and tests that tamper with it |
 | [`samples/spec-to-code`](samples/spec-to-code) | One small feature from start to end: its spec, plan, tasks, code and tests |
 
-The samples are copied from the app to be read. They are not a package to install.
+The offline sync sample was written for this page, to show the idea on its own; the others are copied from the app. They
+are here to be read, not installed as a package.
 
 ## Author
 
