@@ -56,25 +56,33 @@ flowchart TB
 | Validation | Zod schemas shared by both sides |
 | Tests | Vitest, Playwright |
 
-## Decisions I would defend in an interview
+## Engineering decisions
 
-**One set of business rules, run on both devices.** The rules live in a pure TypeScript package with no UI, database or
-network code; a lint rule enforces it. The phone applies a save at once while offline, and the PC checks it again with the
-same code when it arrives.
+The hard part of this app is one question: **how do you record money on a phone with no connection, and never lose or
+duplicate anything?** Four decisions answer it.
 
-**A save is a fact that can be replayed.** Each save carries its own time and record ids, and the rules never read the
-clock or create ids. The phone and the PC therefore build identical records, and repeating a sync creates no duplicates.
+**1. Repeating a sync is safe.**
+The connection can drop after the PC stores an expense but before the phone hears back. The phone sends it again, and the
+same lunch could be paid for twice. So each save carries its own id, time and record ids, and the PC recognizes one it
+already has. *The cost:* no business rule may read the clock or create an id; both are always handed in.
 
-**A conflict is shown, never resolved in silence.** For financial data, losing an edit quietly is worse than asking.
+**2. Both devices run the same rules.**
+The phone must work out a tax or a balance while offline, and the PC must check it later. Written twice, the two versions
+would one day disagree. So the rules are one pure TypeScript package that both run, and a lint rule keeps UI, database and
+network code out of it. *The cost:* the server has to be TypeScript too.
 
-**Money is never a float.** Amounts, rates and share quantities are whole numbers (`bigint`), with explicit rounding.
-See [`samples/money`](samples/money).
+**3. A conflict is shown, never settled in silence.**
+If the last change simply won, an edit could disappear without anyone knowing. So when a save no longer fits the PC's
+data, the app shows it and asks what to do. *The cost:* the saves behind it wait until I answer.
 
-**Totals are worked out, not stored.** Balances, budgets, projections and gains are calculated from the records, so they
-cannot drift away from them.
+**4. Unsent data survives an app update.**
+A phone can hold expenses saved by an older version of the app. So a change to the format of synced data ships with a step
+that upgrades them. *The cost:* those steps have to be tested and kept.
 
-**Data outlives versions.** Saves waiting on a phone may come from an older version of the app, so changes to synced data
-ship with an upgrade step for them, along with any database migration.
+Two simpler rules support them:
+
+- **Money is never a float.** Amounts and rates are whole numbers with explicit rounding ([`samples/money`](samples/money)).
+- **Totals are worked out, not stored,** so they always match the records.
 
 ### Trade-offs I accepted
 
